@@ -1,0 +1,85 @@
+<!-- WhatsApp Header -->
+<div class="wa-header">
+  <div class="header-left">
+    <button type="button" class="icon-btn menu-left" id="menuToggle" title="Menu" aria-label="Open menu">☰</button>
+    <div class="wa-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </div>
+    <div class="wa-header-info">
+      <h2>WhatsApp Support <span class="verified-badge">✔</span></h2>
+      <p>Online • Account Review Assistant</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="icon-btn" id="themeToggle" title="Switch Theme" aria-label="Switch theme">☀️</button>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="side-drawer" id="sideDrawer">
+  <div class="drawer-header">
+    <h3>Shaheen TV Developers</h3>
+    <button type="button" class="close-drawer" id="closeDrawer">✕</button>
+  </div>
+  <!-- Social accounts are maintained separately in social/social-links.html -->
+  <div id="socialLinksContainer">
+    <div class="drawer-section">
+      <h4>Social Media Accounts</h4>
+      <p class="social-loading">Loading social accounts...</p>
+    </div>
+  </div>
+  <div class="drawer-section">
+    <h4>Our Websites</h4>
+    <div class="drawer-links">
+      <a href="https://ai-toolkits-ten.vercel.app" target="_blank" rel="noopener" class="drawer-link">📺 Shaheen TV Live</a>
+      <a href="https://shaheensportstv.blogspot.com" target="_blank" rel="noopener" class="drawer-link">🏏 Shaheen Sports TV</a>
+      <a href="https://shaheeninfo.vercel.app" target="_blank" rel="noopener" class="drawer-link">🌐 Official Portfolio</a>
+    </div>
+  </div>
+  <div class="drawer-footer">Created by <strong>Shaheen TV Developers</strong></div>
+</aside>
+
+<div class="container">
+  <div class="chat-card">
+    <div class="intro-bubble">
+      👋 Welcome! Select up to <strong>4 screenshots at once</strong>, fill in your account details, and click <strong>Generate & Open Email</strong> to prepare your appeal email.
+    </div>
+    <form id="appealForm">
+      <div class="row">
+        <div><label for="name">Full Name</label><input id="name" placeholder="Enter your full name" required></div>
+        <div><label for="email">Your Email Address (Sender)</label><input id="email" type="email" placeholder="your@email.com" required></div>
+      </div>
+      <label for="countrySearch">Search Country</label>
+      <input id="countrySearch" list="countryList" placeholder="Search country or code, e.g. Pakistan or +92">
+      <datalist id="countryList"></datalist>
+      <label for="country">WhatsApp Country</label>
+      <div class="phone"><select id="country" required></select><input id="phone" type="tel" placeholder="3001234567" required></div>
+      <label for="issue">Account Issue</label>
+      <select id="issue">
+        <option>My WhatsApp account has been banned.</option>
+        <option>I believe my account was banned by mistake.</option>
+        <option>My WhatsApp account has restricted features.</option>
+        <option>I cannot access my WhatsApp account.</option>
+      </select>
+      <label for="details">Explain Your Problem</label>
+      <textarea id="details" placeholder="Explain clearly why your account should be restored..."></textarea>
+      <label>Upload Screenshot Proofs (Select up to 4 Images Together)</label>
+      <input type="file" id="multiProofInput" accept="image/*" multiple hidden>
+      <button type="button" class="multi-upload-btn" id="selectProofs">🖼️ Select Up to 4 Screenshots At Once</button>
+      <div class="screenshots-grid">
+        <div class="upload-box" data-slot="0"><div class="upload-placeholder" id="placeholder0"><span>1</span>Slot 1</div><img id="preview0" alt="Proof 1"><button type="button" class="remove-btn" id="remove0" aria-label="Remove screenshot 1">✕</button></div>
+        <div class="upload-box" data-slot="1"><div class="upload-placeholder" id="placeholder1"><span>2</span>Slot 2</div><img id="preview1" alt="Proof 2"><button type="button" class="remove-btn" id="remove1" aria-label="Remove screenshot 2">✕</button></div>
+        <div class="upload-box" data-slot="2"><div class="upload-placeholder" id="placeholder2"><span>3</span>Slot 3</div><img id="preview2" alt="Proof 3"><button type="button" class="remove-btn" id="remove2" aria-label="Remove screenshot 3">✕</button></div>
+        <div class="upload-box" data-slot="3"><div class="upload-placeholder" id="placeholder3"><span>4</span>Slot 4</div><img id="preview3" alt="Proof 4"><button type="button" class="remove-btn" id="remove3" aria-label="Remove screenshot 4">✕</button></div>
+      </div>
+      <div class="recipients"><p><strong>Support Recipients (To):</strong></p><p>support@support.whatsapp.com, facebook.android@fb.com</p></div>
+      <label class="confirm-label"><input type="checkbox" id="confirm" required><span>I confirm that my details and screenshots are accurate.</span></label>
+      <div class="btn-group">
+        <button type="submit" class="btn-primary">🚀 Generate & Open Email (With Images)</button>
+        <button type="button" class="btn-gmail" id="gmailButton">✉️ Open Directly in Gmail Web</button>
+      </div>
+    </form>
+    <p class="small">Note: Your email app may allow attaching the selected screenshots through the share sheet. Otherwise, attach them manually before sending.</p>
+    <div class="credit-footer">Created by <strong>Shaheen TV Developers</strong></div>
+  </div>
+</div>
