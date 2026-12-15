@@ -1,1 +1,35 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b141a">
+  <meta name="description" content="WhatsApp account support appeal email helper by Shaheen TV Developers.">
+  <title>WhatsApp Account Support - Shaheen TV Developers</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <p class="loading-message">Loading support form...</p>
+  </main>
+  <script>
+    fetch("body.html")
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load body.html");
+        return response.text();
+      })
+      .then(markup => {
+        document.getElementById("app").innerHTML = markup;
+        const script = document.createElement("script");
+        script.src = "js/script.js";
+        document.body.appendChild(script);
+      })
+      .catch(error => {
+        document.getElementById("app").innerHTML =
+          '<p class="loading-message">Files load nahi ho sakin. Website ko local server ya hosting par run karein. ' +
+          error.message + '</p>';
+      });
+  </script>
+</body>
+</html>
