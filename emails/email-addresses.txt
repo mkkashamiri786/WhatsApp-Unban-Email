@@ -1,0 +1,6 @@
+# WhatsApp support email recipients
+# Add one address per line. Lines beginning with # are ignored.
+support@support.whatsapp.com
+facebook.android@fb.com
+support@whatsapp.com
+accessibility@support.whatsapp.com

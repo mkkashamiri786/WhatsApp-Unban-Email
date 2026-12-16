@@ -1,0 +1,122 @@
+<!-- WhatsApp Header -->
+<div class="wa-header">
+  <div class="header-left">
+    <button type="button" class="icon-btn menu-left" id="menuToggle" title="Menu" aria-label="Open menu">⋮</button>
+    <label class="wa-icon" id="profilePhotoButton" for="profilePhotoInput" title="Apni profile photo add karein" aria-label="Add profile photo">
+      <img id="profilePhotoPreview" src="https://i.postimg.cc/PfKzwDJ5/2719095-splash.png" alt="WhatsApp Unban Mail profile image">
+    </label>
+    <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+    <div class="wa-header-info">
+      <h2>WhatsApp Unban Mail <img class="verified-badge" src="https://i.postimg.cc/hth7nDKk/d3148ed9-6f17-4a0e-abee-0d65f24eb017-removalai-preview.png" alt="Verified" title="Verified" loading="eager"></h2>
+      <p>Online • Account Review Assistant</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="icon-btn" id="themeToggle" title="Switch Theme" aria-label="Switch theme">☀️</button>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="side-drawer" id="sideDrawer">
+  <div class="drawer-header">
+    <h3>Shaheen TV Developers</h3>
+    <button type="button" class="close-drawer" id="closeDrawer">✕</button>
+  </div>
+  <!-- Social accounts are maintained separately in social/social-links.html -->
+  <div id="socialLinksContainer">
+    <div class="drawer-section">
+      <h4>Social Media Accounts</h4>
+      <p class="social-loading">Loading social accounts...</p>
+    </div>
+  </div>
+  <div class="drawer-section">
+    <h4>Our Websites</h4>
+    <div class="drawer-links">
+      <a href="https://shaheentv-html.vercel.app" target="_blank" rel="noopener" class="drawer-link">📺 Shaheen TV Live</a>
+      <a href="https://shaheensportstv.blogspot.com" target="_blank" rel="noopener" class="drawer-link">🏏 Shaheen Sports TV</a>
+      <a href="https://shaheeninfo.vercel.app" target="_blank" rel="noopener" class="drawer-link">🌐 Official Portfolio</a>
+    </div>
+  </div>
+  <div class="drawer-footer">Created by <strong>Shaheen TV Developers</strong></div>
+</aside>
+
+<div class="container">
+  <div class="chat-card unified-workspace">
+    <div class="mode-switch top-mode-switch" role="tablist" aria-label="Email mode">
+      <button type="button" class="mode-tab active" id="autoModeTab" role="tab" aria-selected="true">⚡ Auto Mode</button>
+      <button type="button" class="mode-tab" id="manualModeTab" role="tab" aria-selected="false">✍️ Manual Mode</button>
+    </div>
+    <div class="intro-bubble">
+      👋 Welcome! Select up to <strong>4 screenshots at once</strong>, fill in your account details, and click <strong>Generate & Open Email</strong> to prepare your appeal email.
+    </div>
+    <form id="appealForm">
+      <div class="row">
+        <div><label for="name">Full Name</label><input id="name" placeholder="Enter your full name" required></div>
+        <div><label for="email">Your Email Address (Sender)</label><input id="email" type="email" placeholder="your@email.com" required></div>
+      </div>
+      <label for="country">WhatsApp Country</label>
+      <select id="country" class="country-select" required aria-label="Select WhatsApp country"></select>
+      <div class="phone">
+        <div class="country-code" aria-label="Country calling code">
+          <span>+</span><span id="countryCode">92</span>
+        </div>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" aria-label="Phone number" required>
+      </div>
+      <section class="email-mode-panel">
+        <h3>✉️ Email Generator</h3>
+        <p class="mode-help">Auto mode mein ready templates use karein, ya Manual mode mein apna email khud likhein.</p>
+        <div id="autoModePanel" class="mode-panel">
+          <label for="issue">Account Issue</label>
+          <select id="issue">
+            <option>My WhatsApp account has been banned.</option>
+            <option>I believe my account was banned by mistake.</option>
+            <option>My WhatsApp account has restricted features.</option>
+            <option>I cannot access my WhatsApp account.</option>
+          </select>
+          <label for="emailTemplate">Choose Email Template</label>
+          <select id="emailTemplate"></select>
+          <p class="template-description" id="templateDescription">Template ki details yahan nazar ayengi.</p>
+          <label for="autoSubject">Email Subject</label>
+          <input id="autoSubject" type="text" placeholder="Email subject">
+          <label for="autoBody">Email Message</label>
+          <textarea id="autoBody" class="email-message" placeholder="Selected template ka message yahan hoga..."></textarea>
+          <div class="btn-group">
+            <button type="button" class="btn-primary" id="autoSendButton">📨 Open Email to Send</button>
+            <button type="button" class="btn-gmail" id="autoGmailButton">✉️ Open in Gmail</button>
+            <label class="confirm-label"><input type="checkbox" id="confirm"><span>I confirm that my details and screenshots are accurate.</span></label>
+        </div>
+        </div>
+        <div id="manualModePanel" class="mode-panel" hidden>
+          <label for="details">Explain Your Problem</label>
+          <textarea id="details" class="email-message manual-problem" placeholder="Yahan apna WhatsApp account ka masla tafseel se likhein..."></textarea>
+          <div class="btn-group">
+            <button type="button" class="btn-primary" id="manualSendButton">📨 Open Email to Send</button>
+            <button type="button" class="btn-gmail" id="manualGmailButton">✉️ Open in Gmail</button>
+          </div>
+        </div>
+        <p class="small">Note: Website email ko compose window mein kholti hai. Final Send aap apni email app se karenge. Email automatically background mein send nahi hoti.</p>
+      </section>
+
+      <section class="proof-hero" aria-labelledby="proofHeroTitle">
+        <div class="proof-hero-heading">
+          <h3 id="proofHeroTitle">🖼️ Screenshot Proofs</h3>
+          <p>Chaaron screenshots ek hi section mein add karein. Aap ek waqt mein maximum 4 images select kar sakte hain.</p>
+        </div>
+        <div class="proof-hero-content">
+      <label>Upload Screenshot Proofs (Select up to 4 Images Together)</label>
+      <input type="file" id="multiProofInput" accept="image/*" multiple hidden>
+      <button type="button" class="multi-upload-btn" id="selectProofs">🖼️ Select Up to 4 Screenshots At Once</button>
+      <div class="screenshots-grid">
+        <div class="upload-box" data-slot="0"><div class="upload-placeholder" id="placeholder0"><span>1</span>Slot 1</div><img id="preview0" alt="Proof 1"><button type="button" class="remove-btn" id="remove0" aria-label="Remove screenshot 1">✕</button></div>
+        <div class="upload-box" data-slot="1"><div class="upload-placeholder" id="placeholder1"><span>2</span>Slot 2</div><img id="preview1" alt="Proof 2"><button type="button" class="remove-btn" id="remove1" aria-label="Remove screenshot 2">✕</button></div>
+        <div class="upload-box" data-slot="2"><div class="upload-placeholder" id="placeholder2"><span>3</span>Slot 3</div><img id="preview2" alt="Proof 3"><button type="button" class="remove-btn" id="remove2" aria-label="Remove screenshot 3">✕</button></div>
+        <div class="upload-box" data-slot="3"><div class="upload-placeholder" id="placeholder3"><span>4</span>Slot 4</div><img id="preview3" alt="Proof 4"><button type="button" class="remove-btn" id="remove3" aria-label="Remove screenshot 4">✕</button></div>
+      </div>
+        </div>
+      </section>
+
+    </form>
+    <p class="small">Note: Your email app may allow attaching the selected screenshots through the share sheet. Otherwise, attach them manually before sending.</p>
+    <div class="credit-footer">Created by <strong>Shaheen TV Developers</strong></div>
+  </div>
+</div>
